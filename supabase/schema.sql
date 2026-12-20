@@ -75,7 +75,7 @@ create table if not exists public.store_settings (
   delivery_fee numeric(10, 2) not null default 20,
   upi_id text not null default '9553005205@ptyes',
   upi_payee_name text not null default 'Mana Rythu Fresh',
-  whatsapp_number text not null default '919553005205',
+  whatsapp_number text not null default '918179747248',
   serviceable_areas jsonb not null default '["Mankammathota","Bhagathnagar","Kothirampur","Vavilalapally","Mukarampura","Sapthagiri Colony","Ganesh Nagar","Srinagar Colony","Christian Colony","Vidyanagar","Jyothinagar","Ramnagar","Subhashnagar","Housing Board Colony","Collectorate Road","Kaman Road","Tower Circle","Alugunur","Bommakal","Rekurthi"]'::jsonb,
   serviceable_pincodes jsonb not null default '["505001","505002","505215","505481"]'::jsonb,
   delivery_slots jsonb not null default '["Tomorrow Morning (6:00 – 9:00 AM)","Today Evening (5:00 – 8:00 PM)"]'::jsonb,

@@ -137,7 +137,7 @@ insert into public.store_settings (
   20,
   '9553005205@ptyes',
   'Mana Rythu Fresh',
-  '919553005205',
+  '918179747248',
   '["Mankammathota","Bhagathnagar","Kothirampur","Vavilalapally","Mukarampura","Sapthagiri Colony","Ganesh Nagar","Srinagar Colony","Christian Colony","Vidyanagar","Jyothinagar","Ramnagar","Subhashnagar","Housing Board Colony","Collectorate Road","Kaman Road","Tower Circle","Alugunur","Bommakal","Rekurthi"]'::jsonb,
   '["505001","505002","505215","505481"]'::jsonb,
   '["Tomorrow Morning (6:00 – 9:00 AM)","Today Evening (5:00 – 8:00 PM)"]'::jsonb,

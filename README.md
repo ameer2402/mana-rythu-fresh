@@ -2,7 +2,7 @@
 
 A production-ready, zero-platform-fee Progressive Web App (PWA) for a local vegetable store in **Karimnagar, Telangana**.
 
-- **Phone / WhatsApp:** `9553005205` (`wa.me/919553005205`)
+- **Phone / WhatsApp:** `8179747248` (`wa.me/918179747248`)
 - **UPI ID:** `9553005205@ptyes`
 - **Service Area:** 20 Karimnagar colonies (`505001`, `505002`, `505215`, `505481`)
 
@@ -36,12 +36,12 @@ Open `http://localhost:5173`.
 ### Step 1: Set up Supabase (Free Database + Auth + Realtime)
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor → New Query** and run [supabase/schema.sql](supabase/schema.sql).
-3. Run [supabase/seed.sql](supabase/seed.sql) to load all 7 categories, 26 Karimnagar vegetables, variants, and store settings (`9553005205` / `9553005205@ptyes`).
+3. Run [supabase/seed.sql](supabase/seed.sql) to load all 7 categories, 26 Karimnagar vegetables, variants, and store settings (`8179747248` / `9553005205@ptyes`).
 4. Create your Admin user in **Authentication → Users → Add User** (email + strong password).
 5. Copy that user's **UUID** and grant admin access in SQL Editor:
    ```sql
    insert into public.profiles (id, full_name, phone, role)
-   values ('PASTE-USER-UUID-HERE', 'Store Owner', '9553005205', 'admin');
+   values ('PASTE-USER-UUID-HERE', 'Store Owner', '8179747248', 'admin');
    ```
    *(Repeat with `role = 'delivery'` for each delivery partner.)*
 6. Grab your Project URL & Anon Key from **Project Settings → API**.

@@ -11,7 +11,7 @@ export const SEED_SETTINGS: StoreSettings = {
   delivery_fee: 20,
   upi_id: '9553005205@ptyes',
   upi_payee_name: 'Mana Rythu Fresh',
-  whatsapp_number: '919553005205',
+  whatsapp_number: '918179747248',
   serviceable_areas: [
     'Mankammathota',
     'Bhagathnagar',
