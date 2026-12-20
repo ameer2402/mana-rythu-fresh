@@ -15,7 +15,9 @@ import {
   Tag,
   Check,
   ArrowUpDown,
+  QrCode,
 } from 'lucide-react';
+import { QRCodeCanvas } from 'qrcode.react';
 import {
   AppRole,
   CartEntry,
@@ -136,6 +138,7 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [showStoreQrModal, setShowStoreQrModal] = useState(false);
   const [toast, setToast] = useState('');
   const [copiedCoupon, setCopiedCoupon] = useState('');
   const catalogRef = useRef<HTMLDivElement>(null);
@@ -910,18 +913,28 @@ export default function App() {
                   Serving {settings.serviceable_areas.slice(0, 6).join(', ')} & nearby Karimnagar areas.
                 </p>
               </div>
-              <a
-                href={buildWhatsAppUrl(
-                  settings.whatsapp_number,
-                  `Namaskaram ${settings.store_name_en}! I want to order fresh vegetables today.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1ebe5d]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Chat on WhatsApp
-              </a>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowStoreQrModal(true)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-market-300 bg-market-50 px-4 py-2.5 text-xs font-extrabold text-market-800 hover:bg-market-100"
+                >
+                  <QrCode className="h-4 w-4" />
+                  Share App QR
+                </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    settings.whatsapp_number,
+                    `Namaskaram ${settings.store_name_en}! I want to order fresh vegetables today.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1ebe5d]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </section>
           </div>
         )}
@@ -1014,6 +1027,35 @@ export default function App() {
         onToggleFavorite={handleToggleFavorite}
         storeOpen={settings.is_store_open}
       />
+
+      {/* Share Store App QR Modal */}
+      {showStoreQrModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-xs rounded-3xl bg-white p-5 text-center shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setShowStoreQrModal(false)}
+              className="absolute right-3 top-3 rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <h3 className="text-base font-extrabold text-stone-900">{settings.store_name_en}</h3>
+            <p className="text-xs font-medium text-market-700">Scan to open this app directly</p>
+            <div className="mx-auto my-4 inline-block rounded-2xl border-4 border-market-800 bg-white p-3">
+              <QRCodeCanvas
+                value={typeof window !== 'undefined' ? window.location.origin : 'https://mana-rythu-fresh.ameerkhan20241a0497.workers.dev'}
+                size={180}
+                level="H"
+                includeMargin={false}
+              />
+            </div>
+            <p className="break-all text-[11px] font-semibold text-stone-500">
+              {typeof window !== 'undefined' ? window.location.origin : 'https://mana-rythu-fresh.ameerkhan20241a0497.workers.dev'}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Cart & Checkout Drawer */}
       <CartDrawer

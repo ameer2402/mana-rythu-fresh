@@ -141,7 +141,7 @@ insert into public.store_settings (
   '["Mankammathota","Bhagathnagar","Kothirampur","Vavilalapally","Mukarampura","Sapthagiri Colony","Ganesh Nagar","Srinagar Colony","Christian Colony","Vidyanagar","Jyothinagar","Ramnagar","Subhashnagar","Housing Board Colony","Collectorate Road","Kaman Road","Tower Circle","Alugunur","Bommakal","Rekurthi"]'::jsonb,
   '["505001","505002","505215","505481"]'::jsonb,
   '["Tomorrow Morning (6:00 – 9:00 AM)","Today Evening (5:00 – 8:00 PM)"]'::jsonb,
-  '[{"id":"ag-1","name":"Srinivas","phone":"9848011223"},{"id":"ag-2","name":"Raju","phone":"9848044556"}]'::jsonb
+  '[{"id":"ag-imad","name":"Imad","phone":"7207507024"}]'::jsonb
 ) on conflict (id) do update set
   store_name_en = excluded.store_name_en,
   store_name_te = excluded.store_name_te,

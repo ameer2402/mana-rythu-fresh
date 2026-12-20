@@ -40,8 +40,7 @@ export const SEED_SETTINGS: StoreSettings = {
     'Today Evening (5:00 – 8:00 PM)',
   ],
   delivery_agents: [
-    { id: 'ag-1', name: 'Srinivas', phone: '9848011223' },
-    { id: 'ag-2', name: 'Raju', phone: '9848044556' },
+    { id: 'ag-imad', name: 'Imad', phone: '7207507024' },
   ],
   admin_pin: '1234',
   delivery_pin: '5678',

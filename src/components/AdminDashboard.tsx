@@ -21,8 +21,11 @@ import {
   Download,
   Tag,
   Pencil,
+  QrCode,
+  UserPlus,
 } from 'lucide-react';
 import { playNewOrderChime } from '../utils/sound';
+import { StoreQrPanel } from './StoreQrPanel';
 import {
   Category,
   Coupon,
@@ -67,7 +70,7 @@ interface AdminDashboardProps {
   onDismissAlert: () => void;
 }
 
-type AdminTab = 'orders' | 'prices' | 'procurement' | 'analytics' | 'coupons' | 'products' | 'settings';
+type AdminTab = 'orders' | 'prices' | 'procurement' | 'analytics' | 'coupons' | 'products' | 'qr' | 'settings';
 
 export function AdminDashboard({
   categories,
@@ -119,6 +122,8 @@ export function AdminDashboard({
 
   // Settings draft
   const [settingsDraft, setSettingsDraft] = useState<StoreSettings>(settings);
+  const [newAgentName, setNewAgentName] = useState('');
+  const [newAgentPhone, setNewAgentPhone] = useState('');
 
   const showToast = (msg: string) => {
     setSavedToast(msg);
@@ -479,6 +484,7 @@ export function AdminDashboard({
             { id: 'analytics', label: 'Analytics', icon: BarChart3 },
             { id: 'coupons', label: `Coupons (${coupons.length})`, icon: Tag },
             { id: 'products', label: 'Products', icon: PlusCircle },
+            { id: 'qr', label: 'Store QR', icon: QrCode },
             { id: 'settings', label: 'Settings', icon: Settings },
           ] as const
         ).map(({ id, label, icon: Icon }) => (
@@ -1295,6 +1301,9 @@ export function AdminDashboard({
         </div>
       )}
 
+      {/* STORE QR POSTER TAB */}
+      {tab === 'qr' && <StoreQrPanel settings={settings} />}
+
       {/* SETTINGS TAB */}
       {tab === 'settings' && (
         <form
@@ -1393,6 +1402,82 @@ export function AdminDashboard({
               className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2 text-sm font-medium outline-none focus:border-market-600"
             />
           </label>
+
+          {/* Delivery Team Manager */}
+          <div className="space-y-2.5 rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            <div className="text-xs font-extrabold uppercase tracking-wide text-stone-600">
+              Delivery Boys ({settingsDraft.delivery_agents.length})
+            </div>
+            <div className="space-y-2">
+              {settingsDraft.delivery_agents.map((ag) => (
+                <div
+                  key={ag.id}
+                  className="flex items-center justify-between rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs"
+                >
+                  <div>
+                    <span className="font-bold text-stone-900">{ag.name}</span>
+                    <span className="ml-2 text-stone-500">{ag.phone}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettingsDraft({
+                        ...settingsDraft,
+                        delivery_agents: settingsDraft.delivery_agents.filter((x) => x.id !== ag.id),
+                      })
+                    }
+                    className="rounded p-1 text-stone-400 hover:bg-rose-50 hover:text-rose-600"
+                    title="Remove delivery boy"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                type="text"
+                value={newAgentName}
+                onChange={(e) => setNewAgentName(e.target.value)}
+                placeholder="Name (e.g. Imad)"
+                className="flex-1 rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs outline-none focus:border-market-600"
+              />
+              <input
+                type="tel"
+                maxLength={10}
+                value={newAgentPhone}
+                onChange={(e) => setNewAgentPhone(e.target.value.replace(/\D/g, ''))}
+                placeholder="10-digit Phone"
+                className="flex-1 rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs outline-none focus:border-market-600"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!newAgentName.trim() || newAgentPhone.length < 10) return;
+                  setSettingsDraft({
+                    ...settingsDraft,
+                    delivery_agents: [
+                      ...settingsDraft.delivery_agents,
+                      {
+                        id: `ag-${Date.now()}`,
+                        name: newAgentName.trim(),
+                        phone: newAgentPhone.trim(),
+                      },
+                    ],
+                  });
+                  setNewAgentName('');
+                  setNewAgentPhone('');
+                }}
+                className="inline-flex items-center justify-center gap-1 rounded-lg bg-market-800 px-3 py-2 text-xs font-bold text-white hover:bg-market-700"
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                Add
+              </button>
+            </div>
+            <p className="text-[11px] text-stone-500">
+              Remember to click <strong>Save Settings</strong> below after adding or removing delivery boys.
+            </p>
+          </div>
           <div className="grid grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3">
             <label className="block text-xs font-bold text-stone-600">
               Demo Admin PIN
