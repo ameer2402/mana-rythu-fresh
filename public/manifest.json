@@ -1,0 +1,19 @@
+{
+  "name": "Mana Rythu Fresh — Karimnagar Vegetable Store",
+  "short_name": "Mana Rythu",
+  "description": "Fresh vegetables, leafy greens & fruits delivered daily in Karimnagar. Zero platform fees.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafbf8",
+  "theme_color": "#166534",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
