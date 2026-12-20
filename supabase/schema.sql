@@ -345,6 +345,16 @@ begin
 end;
 $$;
 
+-- Explicit table & function grants for Supabase anon/authenticated roles (RLS still enforces row access!)
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.products, public.product_variants, public.coupons, public.store_settings to anon, authenticated;
+grant select, insert, update, delete on public.categories, public.products, public.product_variants, public.coupons, public.store_settings, public.orders, public.order_items to authenticated;
+grant select on public.profiles to authenticated;
+grant execute on function public.place_order(text, text, jsonb, text, text, text, text, text, jsonb) to anon, authenticated;
+grant execute on function public.lookup_order(text, text) to anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_staff() to authenticated;
+
 -- Enable Realtime on orders for instant Admin alerts
 do $$
 begin
